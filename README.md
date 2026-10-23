@@ -1,4 +1,4 @@
-![Version](https://img.shields.io/gitlab/v/release/hadoukez%2Fredffmpegatron?gitlab_url=https%3A%2F%2Fgitlab.com&color=red&label=Version) ![License](https://img.shields.io/gitlab/license/hadoukez%2Fredffmpegatron?gitlab_url=https%3A%2F%2Fgitlab.com&color=green) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![AMD](https://img.shields.io/badge/AMD-AMF-ED1C24?logo=amd&logoColor=white)
+![Version](https://img.shields.io/github/v/release/hadoooooouken/RedFFmpegatron?color=red&label=Version) ![License](https://img.shields.io/github/license/hadoooooouken/RedFFmpegatron?color=green) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![AMD](https://img.shields.io/badge/AMD-AMF-ED1C24?logo=amd&logoColor=white)
 
 ![rff-mainwindow_start](screenshots/rff-mainwindow_start.png)
 
@@ -61,9 +61,9 @@ FFmpeg Windows builds links: [Windows builds from gyan.dev](https://www.gyan.dev
 
 #### 1. Download the Executable (Recommended) 🚀
 
-The easiest way to get started is to download the latest release executable (`.exe`) from the [Releases](https://gitlab.com/hadoukez/redffmpegatron/-/releases) page.
+The easiest way to get started is to download the latest release executable (`.exe`) from the [Releases](https://github.com/hadoooooouken/RedFFmpegatron/releases) page.
 
-1.  Go to the [Releases](https://gitlab.com/hadoukez/redffmpegatron/-/releases) section of this GitLab repository.
+1.  Go to the [Releases](https://github.com/hadoooooouken/RedFFmpegatron/releases) section of this repository.
 2.  Download the `RedFFmpegatron.exe` file.
 3.  Run the executable.
 
@@ -73,7 +73,7 @@ If you want to run the application from its Python source code:
 
 1.  **Clone the repository:**
     ```
-    git clone https://gitlab.com/hadoukez/RedFFmpegatron.git
+    git clone https://github.com/hadoooooouken/RedFFmpegatron.git
     cd RedFFmpegatron
     ```
 2.  **Install dependencies:**
@@ -154,15 +154,15 @@ If you have a suggestion that would make this better, you can simply open an iss
 ## Notes
 
 - This app is designed for AMD GPUs that support **AMF hardware encoding**.
-- For NVIDIA GPUs use [nvencFFX](https://gitlab.com/hadoukez/nvencffx).
-- For Intel Arc GPUs and integrated graphics use [QuickFFSync](https://gitlab.com/hadoukez/quickffsync).
+- For NVIDIA GPUs use [nvencFFX](https://github.com/hadoooooouken/nvencFFX).
+- For Intel Arc GPUs and integrated graphics use [QuickFFSync](https://github.com/hadoooooouken/QuickFFSync).
 - The tool is intended for Windows only.
 
 ## License
 
 RedFFmpegatron is licensed under the MIT License — Modified for RedFFmpegatron.
 
-© 2026 hadouken (GitLab) / hadoooooouken (GitHub)
+© 2026 hadouken
 
 You are free to use, copy, modify, merge, publish, distribute, sublicense,
 and/or sell copies of this software, **provided that**:
@@ -170,7 +170,7 @@ and/or sell copies of this software, **provided that**:
 1. The above copyright notice and this permission notice are included in
    all copies or substantial portions of the software.
 2. Any public fork, mirror, or redistribution must include a clear reference
-   to the original repository: https://gitlab.com/hadoukez/redffmpegatron
+   to the original repository: https://github.com/hadoooooouken/RedFFmpegatron
 3. The name "RedFFmpegatron", "hadouken", or "hadoooooouken" may not be used to
    endorse or promote derivative products without explicit written permission.
 

@@ -28,9 +28,8 @@ Credits:
 • CTkToolTip — Tooltip widget
 
 Links:
-• GitLab Repository: https://gitlab.com/hadoukez/redffmpegatron
-• GitHub Mirror: https://github.com/hadoooooouken/RedFFmpegatron
+• GitHub Repository: https://github.com/hadoooooouken/RedFFmpegatron
 • FFmpeg Official: https://ffmpeg.org/
 • AMD Advanced Media Framework (AMF): https://github.com/GPUOpen-LibrariesAndSDKs/AMF
 
-For support and bug reports, please use the GitLab repository.
+For support and bug reports, please use the GitHub repository.
