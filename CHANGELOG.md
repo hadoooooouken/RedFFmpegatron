@@ -1,6 +1,6 @@
 # RedFFmpegatron - Changelog
 
-## [2.0.0] - 2026-12-30
+## [2.0.0] - 2026-12-31
 - **Rewritten in Rust**:
     - RedFFmpegatron has been rewritten from Python (CustomTkinter) in Rust (egui). The dark red-accented interface, settings and presets stay consistent with nvencFFX and QuickFFSync;
     - The release is a single `RedFFmpegatron.exe` instead of a folder with dozens of files, and starts almost instantly. Help texts, fonts and the icon are embedded; the release folder holds `RedFFmpegatron.exe`, `presets`, `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt`;
@@ -23,7 +23,8 @@
     - Added `vfx/superview_stretch` and `video/netflix_dv_p5_to_sdr` presets adapted for AMD AMF;
     - Main window drops the maximize button and scales cleanly with display DPI;
     - Long stream descriptions wrap properly in the Streams window;
-    - Re-selecting the same custom preset reloads its settings.
+    - Re-selecting the same custom preset reloads its settings;
+    - Trim slider thumbnail previews use AMD AMF (`vpp_amf` with `nv12` / `p010le` and CPU fallback), trigger reactive repaints on press/drag, cancel stale in-flight `ffmpeg` processes, use a 2-second per-attempt timeout, and fall back to `-noaccurate_seek` on empty output or timeout.
 - **Batch Converter**:
     - Drag-and-drop supports folders (scanned recursively) as well as individual files;
     - Added **Save in original folder** option and compact display for long destination paths;
