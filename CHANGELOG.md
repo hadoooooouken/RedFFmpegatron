@@ -1,5 +1,37 @@
 # RedFFmpegatron - Changelog
 
+## [2.0.0] - 2026-12-30
+- **Rewritten in Rust**:
+    - RedFFmpegatron has been rewritten from Python (CustomTkinter) in Rust (egui). The dark red-accented interface, settings and presets stay consistent with nvencFFX and QuickFFSync;
+    - The release is a single `RedFFmpegatron.exe` instead of a folder with dozens of files, and starts almost instantly. Help texts, fonts and the icon are embedded; the release folder holds `RedFFmpegatron.exe`, `presets`, `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt`;
+    - The window is drawn on the GPU through Vulkan, or DirectX 12 when Vulkan is not available (with Windows WARP software rendering as a fallback);
+    - `rff_settings.json` and presets from 1.4.0 load unchanged (new optional keys default cleanly);
+    - The Python sources (`RedFFmpegatron.py`, `requirements.txt`, `rff-nuitka-build.txt`) and `Send to RedFFmpegatron.bat` were removed from the repository; 1.4.0 stays available in git history.
+- **AMD AMF & Conversion**:
+    - Verified AMF codec options against FFmpeg: HEVC profile list corrected to `auto` / `main` / `main10`, `high_quality` preset available on all three codecs, `-vbaq:v` skipped for `av1_amf`, `-qp_b:v` skipped for `hevc_amf`, AV1 CQP range extended to `0–255`;
+    - Added `qvbr_quality_level` persistence (default `23`; `-1` / empty omits `-qvbr_quality_level:v`);
+    - `cbr` and `hqcbr` now set `maxrate` equal to `bitrate` and `bufsize` to `2 × bitrate`;
+    - VideoSR (`sr_amf`) initializes `-init_hw_device amf=amd -filter_hw_device amd` only when scaling is active, validates numeric width, and supports `same` pixel format without silently skipping the filter;
+    - Increased `-probesize` (`50M`) and `-analyzeduration` (`20M`) for FFmpeg and FFprobe so containers with delayed audio or subtitle streams are detected reliably;
+    - Updated HDR-to-SDR quick filter and automatically set BT.709 / TV-range color tags (`-colorspace bt709`, `-color_primaries bt709`, `-color_trc bt709`, `-color_range tv`) when `tonemap=` is active;
+    - Added `MP3 320`, `FLAC`, `ALAC`, and `WAV` audio options;
+    - Smart stream mapping follows the input's probed streams: simple single-video/single-audio files omit redundant `-map` flags, bitmap subtitles are skipped in MP4/MOV outputs, and cover art is skipped in MKV outputs while keeping attachments for ASS fonts;
+    - Enabling **Copy** in Trimming no longer resets the audio setting to copy;
+    - Progress of a trimmed conversion is measured against the trimmed range, and closing the app only terminates FFmpeg/FFprobe processes started by RedFFmpegatron.
+- **Interface & Presets**:
+    - Custom presets reorganized into category subfolders (`audio`, `tools`, `vfx`, `video`, plus `shaders/superview.glsl`) with a searchable accordion preset menu;
+    - Added `vfx/superview_stretch` and `video/netflix_dv_p5_to_sdr` presets adapted for AMD AMF;
+    - Main window drops the maximize button and scales cleanly with display DPI;
+    - Long stream descriptions wrap properly in the Streams window;
+    - Re-selecting the same custom preset reloads its settings.
+- **Batch Converter**:
+    - Drag-and-drop supports folders (scanned recursively) as well as individual files;
+    - Added **Save in original folder** option and compact display for long destination paths;
+    - Applied custom commands substitute each file's input/output;
+    - Stream layout mismatch check warns before starting a batch with manual stream selection.
+- **Screen Recording**:
+    - Desktop capture via `ddagrab` with `hevc_amf` / `h264_amf` / `av1_amf` (`hwdownload,format=bgra,setparams=range=limited` for H.264, `setparams=range=limited` for HEVC/AV1), continuous WASAPI loopback audio, automatic restart segments, and safe finalization on exit.
+
 ## [1.4.0] - 2026-08-08
 - Added Windows taskbar progress for single and batch conversions;
 - Added pause/resume for FFmpeg conversions: right-click **Cancel** to pause, then left-click **Resume** (or right-click again) to continue;

@@ -1,48 +1,40 @@
-![Version](https://img.shields.io/github/v/release/hadoooooouken/RedFFmpegatron?color=red&label=Version) ![License](https://img.shields.io/github/license/hadoooooouken/RedFFmpegatron?color=green) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![AMD](https://img.shields.io/badge/AMD-AMF-ED1C24?logo=amd&logoColor=white)
+![Version](https://img.shields.io/github/v/release/hadoooooouken/RedFFmpegatron?color=red&label=Version) ![License](https://img.shields.io/github/license/hadoooooouken/RedFFmpegatron?color=green) ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white) ![Rust](https://img.shields.io/badge/Rust-2024-DEA584?logo=rust&logoColor=white) ![AMD](https://img.shields.io/badge/AMD-AMF-ED1C24?logo=amd&logoColor=white)
 
 ![rff-mainwindow_start](screenshots/rff-mainwindow_start.png)
 
-# RedFFmpegatron 🚀
+# RedFFmpegatron
 
-A Python GUI for **FFmpeg** with **AMD AMF hardware encoding** (HEVC / H.264 / AV1).  
-It provides a simple dark-themed interface with drag-and-drop support, presets, trimming, previews, and advanced encoder/audio/FPS options – no need to manually write FFmpeg commands.
+A lightweight Windows GUI for **FFmpeg** with **AMD AMF hardware encoding** (HEVC / H.264 / AV1), rewritten in **Rust** (`eframe` / `egui` / `wgpu`).
+It provides a dark red-accented interface with drag-and-drop support, grouped searchable presets, trimming, previews, batch conversion, screen recording, and advanced AMF encoder/audio/FPS options — no need to manually write FFmpeg commands.
 
 ---
 
 ## Features
 
-- **Drag and drop** video files into the window
-- **Codec support:** HEVC (H.265), H.264, AV1 via AMF
-- **Bitrate mode** or **Constant QP mode**
-- **Audio settings:** disable, copy, AAC (96k / 160k / 256k) or custom
-- **Advanced encoder options:**
-  - Usage (transcoding, lowlatency, ultralowlatency, high_quality, etc.)
-  - Quality presets (speed, balanced, quality)
-  - Profiles (main, main10)
-  - Levels and tiers
-  - Rate-control (cbr, vbr, hqvbr, qvbr, etc.)
-  - AMF-specific toggles: Preanalysis, VBAQ, Enforce HRD
+- **Drag and drop** video files (and folders in Batch Converter) directly into the window
+- **Codec support:** HEVC (H.265), H.264, AV1 via AMD AMF (`hevc_amf`, `h264_amf`, `av1_amf`)
+- **Bitrate mode** (`vbr_latency`, `vbr_peak`, `cbr`, `qvbr`, `hqvbr`, `hqcbr` with `qvbr_quality_level`) or **Constant QP mode**
+- **Audio settings:** Disable, Source (copy), AAC (96k / 160k / 256k), Opus (96k / 160k / 256k), MP3 320k, FLAC, ALAC, WAV (`pcm_s16le`), or custom AAC bitrate
+- **Advanced AMF encoder options:**
+  - Usage (`transcoding`, `ultralowlatency`, `lowlatency`, `webcam`, `high_quality`, `lowlatency_high_quality`)
+  - Quality presets (`speed`, `balanced`, `quality`, `high_quality`)
+  - Profiles (`main`, `main10` for HEVC; `main`, `high`, `constrained_baseline`, `constrained_high` for H.264; `main` for AV1)
+  - Levels and HEVC profile tier / H.264 coder
+  - FF Threads, HW Accel (`amf`, `d3d11va`, `dxva2`), Async Depth
+  - AMF toggles: VBAQ (H.264/HEVC), Preencode, Preanalysis + Max PA, Smart Access Video
 - **FPS and scaling settings**
-  - Change FPS (source, 60, 50, 30, 23.976, custom)
-  - Resize to HD/FHD/QHD/4K/Custom width
-  - Interpolation algorithms (bilinear, bicubic, lanczos, spline, etc.)
-- **VideoSR (super-resolution)**
-  - Algorithms, sharpness, ratio controls, pixel format selection
-- **Additional options**
-  - Trimming with start/end time
-  - Streamcopy mode
-  - Add custom FFmpeg options
-  - Video filters (crop, eq, unsharp, saturation, HDR→SDR, etc.)
-  - Audio filters (atempo, loudnorm, etc.)
-- **Batch Conversion:** Process multiple video files in one go with the same settings - perfect for converting entire folders of videos.
-- **Screen Recording:** Record your screen directly with AMF encoding and capture Windows system audio - choose frame rate, codec, audio codec, and quality settings.
-- **Presets system** for quick configuration
-- **10-second preview** encoding with current settings
-- **Estimated output size** (bitrate mode only)
-- **Built-in player buttons:** Play Input, Play Preview, Play Output
-- **Command preview** – shows full FFmpeg command, editable, copyable
-
-![rff-mainwindow_start](screenshots/rff-mainwindow_settings.png)
+  - Change FPS (source, 60, 50, 30, 23.976, custom) and FPS mode
+  - Resize to HD/FHD/QHD/4K/Custom width with selectable interpolation algorithms
+  - **VideoSR (`sr_amf`)** super-resolution scaling with algorithm, sharpness, pixel format, keep aspect ratio, and fill options
+- **Additional options & Trimming**
+  - Visual trim slider with async frame thumbnail preview, copy & precise trim modes
+  - Quick video/audio filter buttons (Brightness, Saturation, Sharpness, Denoise, H-Flip, V-Flip, Speed x2/0.5, Gamma RGB, Deshake, Rotate 90°, Crop 16:9, HDR to SDR, Audio fix, Stereo out)
+  - Manual stream mapping window (`Streams`) backed by FFprobe
+- **Batch Conversion:** Recursive folder drop, persistent output folder, **Save in original folder**, container override (MP4/MKV/MOV), and stream-layout mismatch warning
+- **Screen Recording:** `ddagrab` + AMF video encoding + WASAPI loopback audio capture with segmented auto-recovery, tray icon, and global hotkeys (`Alt+F8` / `Alt+F9`)
+- **Grouped & searchable presets** stored under `presets/<group>/<name>.json` (including `vfx/superview_stretch` with `presets/shaders/superview.glsl` and `video/netflix_dv_p5_to_sdr`)
+- **10-second preview**, **VMAF quality analysis**, **taskbar progress**, and **pause/resume**
+- **Editable FFmpeg command preview** with safe quoting/splitting
 
 ---
 
@@ -50,133 +42,46 @@ It provides a simple dark-themed interface with drag-and-drop support, presets, 
 
 ### Prerequisites
 
-To use the RedFFmpegatron, you will need:
+- **Windows 10/11** (64-bit)
+- **FFmpeg & FFprobe** with AMD AMF support on `PATH`, next to `RedFFmpegatron.exe`, or configured in the app.
+  Windows builds: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) or [BtbN FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases)
+- **AMD GPU with AMF support** and up-to-date AMD drivers
 
-* **Windows Operating System:** The application is built for Windows 10/11.
-* **FFmpeg:** You need to have FFmpeg installed on your system and its executable (`ffmpeg.exe`) accessible in your system's PATH, or specify its path within the application.
-FFmpeg Windows builds links: [Windows builds from gyan.dev](https://www.gyan.dev/ffmpeg/builds/) or [Windows builds by BtbN](https://github.com/BtbN/FFmpeg-Builds/releases)
-* **AMD GPU with AMF Support:** For hardware-accelerated encoding, an AMD graphics card with AMF capabilities is required. Ensure you have the latest AMD GPU drivers installed.
+### Running from Releases
 
-### Installation
+1. Download the latest archive from [Releases](https://github.com/hadoooooouken/RedFFmpegatron/releases).
+2. Extract it and run `RedFFmpegatron.exe`.
+3. `rff_settings.json` is created next to the executable on first run. Settings and presets from 1.4.0 load automatically.
 
-#### 1. Download the Executable (Recommended) 🚀
+### Building from Source
 
-The easiest way to get started is to download the latest release executable (`.exe`) from the [Releases](https://github.com/hadoooooouken/RedFFmpegatron/releases) page.
+Requires Rust 1.95+ (edition 2024) on Windows MSVC toolchain.
 
-1.  Go to the [Releases](https://github.com/hadoooooouken/RedFFmpegatron/releases) section of this repository.
-2.  Download the `RedFFmpegatron.exe` file.
-3.  Run the executable.
+```powershell
+cargo test
+cargo build --release
+```
 
-#### 2. Run from Source (For Developers) 🔧
+To create a release package in `dist\` (requires `cargo-about`):
 
-If you want to run the application from its Python source code:
+```powershell
+cargo install --locked cargo-about --features cli
+powershell -ExecutionPolicy Bypass -File build-release.ps1
+```
 
-1.  **Clone the repository:**
-    ```
-    git clone https://github.com/hadoooooouken/RedFFmpegatron.git
-    cd RedFFmpegatron
-    ```
-2.  **Install dependencies:**
-    The project uses `customtkinter`, `pillow`, `CTkToolTip`, `pyaudiowpatch`.
-    ```bash
-    pip install customtkinter pillow CTkToolTip pyaudiowpatch
-    ```
-3.  **Run the application:**
-    ```
-    python "RedFFmpegatron.py"
-    ```
+Optional UPX compression:
 
-### Building Executable (For Developers) 🔧
-
-You can compile the Python script into a standalone Windows executable (`.exe`) using **Nuitka**.
-
-1.  **Install Nuitka:**
-    ```
-    pip install nuitka
-    ```
-2.  **Build the executable:**
-    Navigate to the project's root directory in your terminal and run the following command. This command configures Nuitka to create a standalone, single-file executable with disabled console mode, include necessary packages, set application metadata, and specify an icon.
-
-    ```
-      python -m nuitka --msvc=latest --lto=yes ^
-      --standalone --windows-console-mode=disable ^
-      --include-package=customtkinter --enable-plugin=tk-inter ^
-      --windows-icon-from-ico="rff.ico" ^
-      --include-data-file=rff.ico=./ ^
-      --include-data-file=rff-help.txt=./rff-help.txt ^
-      --include-data-file=rff-about.txt=./rff-about.txt ^
-      --include-data-file=rff-license.txt=./rff-license.txt ^
-      --include-data-file=nff-license.txt=./LICENSE.txt ^
-      --include-data-dir=presets=./presets ^
-      --product-name="RedFFmpegatron" ^
-      --product-version="1.4.0" ^
-      --file-version="1.4.0" ^
-      --file-description="RedFFmpegatron" ^
-      --company-name="Deepseek Enjoyer" ^
-      --copyright="Copyright (C) 2026 hadouken" ^
-      --output-dir=build "RedFFmpegatron.py"
-    ```
-    The compiled executable will be found in the `build` directory specified by `--output-dir`.
+```powershell
+powershell -ExecutionPolicy Bypass -File build-release.ps1 -Upx -UpxPath E:\ffmpeg\upx.exe
+```
 
 ---
 
-## Usage 🎥
+## Related Projects
 
-1.  **Launch the application:** Run the `.exe` file or `RedFFmpegatron.py`.
-2.  **Select Input File:** Click the "Browse Input" button or drag and drop your video file into the designated area.
-3.  **Specify Output File:** Click "Browse Output" to choose where to save your processed video and what to name it.
-4.  **Configure Options:**
-    * **Trim Video:** Enter the `Start Time` and `End Time` in `HH:MM:SS` format to trim your video.
-    * **Encoder:** Select your desired video encoder (e.g., `hevc_amf`, `h264_amf`, `av1_amf`).
-    * **Additional FFmpeg Options:** Add any extra FFmpeg commands you need (e.g., `e.g. -qp_i 22 -qp_p 26; -forced-idr 1`).
-5.  **Start Processing:** Click the "Convert" button to begin the video encoding.
-6.  **Monitor Progress:** The console output within the application will show the FFmpeg progress.
-
----
-
-##  Easy access via Windows "Send to" context menu 📁
-
-![sendto](screenshots/sendto.png)
-
-1. Press **Win+R**, type:
-   ```
-   %APPDATA%\Microsoft\Windows\SendTo
-   ```
-2. Modify APP_PATH in "Send to RedFFmpegatron.bat" script and create shortcut to it here.
-3. You can rename it and set custom icon.
-
----
-
-## Contributing
-
-If you have a suggestion that would make this better, you can simply open an issue with the tag "enhancement" or "bug".
-
-## Notes
-
-- This app is designed for AMD GPUs that support **AMF hardware encoding**.
-- For NVIDIA GPUs use [nvencFFX](https://github.com/hadoooooouken/nvencFFX).
-- For Intel Arc GPUs and integrated graphics use [QuickFFSync](https://github.com/hadoooooouken/QuickFFSync).
-- The tool is intended for Windows only.
+- NVIDIA NVENC: [nvencFFX](https://github.com/hadoooooouken/nvencFFX)
+- Intel Quick Sync Video: [QuickFFSync](https://github.com/hadoooooouken/QuickFFSync)
 
 ## License
 
-RedFFmpegatron is licensed under the MIT License — Modified for RedFFmpegatron.
-
-© 2026 hadouken
-
-You are free to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of this software, **provided that**:
-
-1. The above copyright notice and this permission notice are included in
-   all copies or substantial portions of the software.
-2. Any public fork, mirror, or redistribution must include a clear reference
-   to the original repository: https://github.com/hadoooooouken/RedFFmpegatron
-3. The name "RedFFmpegatron", "hadouken", or "hadoooooouken" may not be used to
-   endorse or promote derivative products without explicit written permission.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
-
-The release packages include FFmpeg binaries built by BtbN
-https://github.com/BtbN/FFmpeg-Builds,
-which are based on the official FFmpeg project and licensed under GPLv2/LGPLv2.1.
-See included license files in the release archives.
+MIT License — Modified for RedFFmpegatron. See [LICENSE](LICENSE).

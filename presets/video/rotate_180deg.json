@@ -1,0 +1,6 @@
+{
+    "additional_filter_options": "hflip,vflip",
+    "selected_preset": "custom",
+    "custom_preset_selected": "video/rotate_180deg",
+    "version": "2.0.0"
+}

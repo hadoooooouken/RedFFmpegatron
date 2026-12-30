@@ -1,11 +1,10 @@
-RedFFmpegatron 1.4.0
 Video converter and trimming tool powered by AMD AMF hardware acceleration.
 
 Features:
 • Hardware-accelerated video encoding and decoding
 • Support for H.264, HEVC (H.265), and AV1 codecs
 • Visual trimming with start/end time controls
-• Resolution scaling and frame rate adjustment
+• Resolution scaling, VideoSR (sr_amf), and frame rate adjustment
 • Custom audio codec, bitrate, and channel settings
 • Live FFmpeg command preview and size estimation
 • Advanced encoder parameters and presets
@@ -23,9 +22,11 @@ System Requirements:
 
 Credits:
 • FFmpeg — Multimedia framework
-• CustomTkinter — Modern UI components
-• PIL (Pillow) — Image processing
-• CTkToolTip — Tooltip widget
+• egui / eframe — User interface
+• wgpu — GPU rendering (DirectX 12 / Vulkan)
+• rfd — Native file dialogs
+• serde / serde_json — Settings and presets
+• Roboto — Interface font
 
 Links:
 • GitHub Repository: https://github.com/hadoooooouken/RedFFmpegatron
